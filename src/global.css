@@ -1,0 +1,24 @@
+:root {
+  font-family: system-ui, "Segoe UI", sans-serif;
+  line-height: 1.5rem;
+}
+
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+body {
+  margin: auto;
+  max-width: 1200px;
+  min-height: 100vh;
+  padding: 10px;
+  background-color: #131315;
+  color: #fff;
+}
+
+a {
+  text-decoration: inherit;
+  color: inherit;
+}

@@ -1,0 +1,80 @@
+[
+  {
+    "id": "bitcoin",
+    "symbol": "btc",
+    "name": "Bitcoin",
+    "current_price": 75423,
+    "price_change_percentage_24h": 0.765,
+    "total_volume": 23000000000
+  },
+  {
+    "id": "ethereum",
+    "symbol": "eth",
+    "name": "Ethereum",
+    "current_price": 2350,
+    "price_change_percentage_24h": -1.5,
+    "total_volume": 15000000000
+  },
+  {
+    "id": "tether",
+    "symbol": "usdt",
+    "name": "Tether",
+    "current_price": 1.002,
+    "price_change_percentage_24h": 0.002,
+    "total_volume": 30000000000
+  },
+  {
+    "id": "bnb",
+    "symbol": "bnb",
+    "name": "BNB",
+    "current_price": 285,
+    "price_change_percentage_24h": -1.5,
+    "total_volume": 20000100000
+  },
+  {
+    "id": "xrp",
+    "symbol": "xrp",
+    "name": "XRP",
+    "current_price": 12,
+    "price_change_percentage_24h": 10.341,
+    "total_volume": 1400000000
+  },
+  {
+    "id": "usdc",
+    "symbol": "usdc",
+    "name": "USDC",
+    "current_price": 1,
+    "price_change_percentage_24h": -0.001,
+    "total_volume": 700000000
+  },
+  {
+    "id": "link",
+    "symbol": "link",
+    "name": "Link",
+    "current_price": 25,
+    "price_change_percentage_24h": -8.1,
+    "total_volume": 5001240000
+  },
+  {
+    "id": "tron",
+    "symbol": "tron",
+    "name": "Tron",
+    "current_price": 1200,
+    "price_change_percentage_24h": 3.5
+  },
+  {
+    "id": "xaut",
+    "symbol": "xaut",
+    "name": "Tether gold",
+    "current_price": 6778,
+    "price_change_percentage_24h": -19,
+    "total_volume": 12000000000
+  },
+  {
+    "id": "oil",
+    "symbol": "oil",
+    "name": "Oil",
+    "current_price": 95.25,
+    "price_change_percentage_24h": -8
+  }
+]
