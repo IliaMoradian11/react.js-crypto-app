@@ -60,7 +60,8 @@
     "symbol": "trx",
     "name": "Tron",
     "current_price": 1200,
-    "price_change_percentage_24h": 3.5
+    "price_change_percentage_24h": 3.5,
+    "total_volume": 102456956842.91
   },
   {
     "id": "notcoin",

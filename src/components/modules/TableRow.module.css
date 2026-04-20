@@ -1,0 +1,33 @@
+.symbol {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+.symbol img {
+  width: 25px;
+  height: 25px;
+  margin-right: 10px;
+  border-radius: 50%;
+}
+.symbol span {
+  font-weight: 600;
+  font-size: 1.2rem;
+  color: #9fa6b7;
+}
+.success {
+  color: #57bc7c;
+}
+.error {
+  color: #d33636;
+}
+.beforeDollar::before {
+  content: "$";
+  margin-right: 5px;
+}
+.afterPercent::after {
+  content: "%";
+  margin-left: 5px;
+}
+.chartStatus {
+  font-size: 3rem;
+}

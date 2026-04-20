@@ -1,8 +1,11 @@
 import { useEffect, useState } from "react";
 
-import { LineWave } from "react-loader-spinner";
+import { RotatingLines } from "react-loader-spinner";
 
 import { getCoinsList } from "../../services/CryptoApi";
+
+import styles from "./TableCoin.module.css";
+import TableRow from "./TableRow";
 
 function TableCoin() {
   const [coins, setCoins] = useState(null);
@@ -21,11 +24,17 @@ function TableCoin() {
   }, []);
 
   return (
-    <div>
+    <div className={styles.container}>
       {isLoading ? (
-        <LineWave />
+        <RotatingLines
+          strokeWidth={4}
+          strokeColor="#3874ff"
+          width={100}
+          height={100}
+          wrapperClass={styles.loader}
+        />
       ) : (
-        <table>
+        <table className={styles.table}>
           <thead>
             <tr>
               <th>Coin</th>
@@ -38,20 +47,7 @@ function TableCoin() {
           </thead>
           <tbody>
             {coins.map((coin) => (
-              <tr key={coin.id}>
-                <td>
-                  <img
-                    src={`https://public-assets.ramzinex.com/public/currencies/logo/${coin.symbol}.png`}
-                    alt=""
-                  />
-                  {coin.symbol}
-                </td>
-                <td>{coin.name}</td>
-                <td>{coin.current_price.toLocaleString()}</td>
-                <td>{coin.price_change_percentage_24h}</td>
-                <td>{coin.total_volume}</td>
-                <td></td>
-              </tr>
+              <TableRow key={coin.id} coin={coin} />
             ))}
           </tbody>
         </table>
