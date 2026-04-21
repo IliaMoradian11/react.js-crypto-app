@@ -8,11 +8,14 @@ import TableRow from "./TableRow";
 import Pagination from "./Pagination";
 
 import styles from "./TableCoin.module.css";
+import Search from "./Search";
 
 function TableCoin() {
   const [coins, setCoins] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [page, setPage] = useState(1);
+  const [currency, setCurrency] = useState("usd");
+  const [symbol, setSymbol] = useState("$");
 
   useEffect(() => {
     async function fetchDatas() {
@@ -25,9 +28,25 @@ function TableCoin() {
     }
     fetchDatas();
   }, []);
+  useEffect(() => {
+    let vsCurrency;
+    switch (currency) {
+      case "usd":
+        vsCurrency = "$";
+        break;
+      case "eur":
+        vsCurrency = "€";
+        break;
+      case "jpy":
+        vsCurrency = "¥";
+        break;
+    }
+    setSymbol(vsCurrency);
+  }, [currency]);
 
   return (
     <>
+      <Search currency={currency} setCurrency={setCurrency} />
       <div className={styles.container}>
         {isLoading ? (
           <RotatingLines
@@ -51,7 +70,7 @@ function TableCoin() {
             </thead>
             <tbody>
               {coins.map((coin) => (
-                <TableRow key={coin.id} coin={coin} />
+                <TableRow key={coin.id} coin={coin} symbol={symbol} />
               ))}
             </tbody>
           </table>

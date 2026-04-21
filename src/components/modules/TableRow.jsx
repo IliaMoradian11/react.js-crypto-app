@@ -8,6 +8,7 @@ function TableRow({
     price_change_percentage_24h: priceChange,
     total_volume,
   },
+  symbol: vsCurrency,
 }) {
   return (
     <tr>
@@ -21,7 +22,10 @@ function TableRow({
         </div>
       </td>
       <td>{name}</td>
-      <td className={styles.beforeDollar}>{price.toLocaleString()}</td>
+      <td>
+        <span className={styles.vsCurrency}>{vsCurrency}</span>
+        {price.toLocaleString()}
+      </td>
       <td
         className={`${priceChange > 0 ? styles.success : styles.error} ${styles.afterPercent}`}
       >
