@@ -12,6 +12,7 @@ function Search({ currency, setCurrency }) {
   const [show, setShow] = useState(false);
 
   useEffect(() => {
+    const controller = new AbortController();
     async function search() {
       setCoins([]);
       if (!text) {
@@ -21,13 +22,16 @@ function Search({ currency, setCurrency }) {
       }
       setShow(true);
       setIsLoading(true);
-      const res = await searchCoin(text);
-      setTimeout(() => {
+      try {
+        const res = await searchCoin(text, { signal: controller.signal });
         setCoins(res);
         setIsLoading(false);
-      }, 1000);
+      } catch (error) {
+        if (error.name !== "AbortError") alert(error.message);
+      }
     }
     search();
+    return () => controller.abort();
   }, [text]);
 
   return (

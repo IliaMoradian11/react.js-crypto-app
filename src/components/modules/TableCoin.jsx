@@ -11,7 +11,7 @@ import styles from "./TableCoin.module.css";
 import Search from "./Search";
 
 function TableCoin() {
-  const [coins, setCoins] = useState(null);
+  const [coins, setCoins] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [page, setPage] = useState(1);
   const [currency, setCurrency] = useState("usd");
@@ -19,29 +19,34 @@ function TableCoin() {
 
   useEffect(() => {
     async function fetchDatas() {
-      const res = await fetch(getCoinsList());
-      const json = await res.json();
-      setTimeout(() => {
+      try {
+        const res = await fetch(getCoinsList());
+        const json = await res.json();
         setCoins(json);
         setIsLoading(false);
-      }, 1000);
+      } catch (error) {
+        alert(error.message);
+      }
     }
     fetchDatas();
   }, []);
   useEffect(() => {
-    let vsCurrency;
-    switch (currency) {
-      case "usd":
-        vsCurrency = "$";
-        break;
-      case "eur":
-        vsCurrency = "€";
-        break;
-      case "jpy":
-        vsCurrency = "¥";
-        break;
+    function setVsCurrency() {
+      let vsCurrency;
+      switch (currency) {
+        case "usd":
+          vsCurrency = "$";
+          break;
+        case "eur":
+          vsCurrency = "€";
+          break;
+        case "jpy":
+          vsCurrency = "¥";
+          break;
+      }
+      setSymbol(vsCurrency);
     }
-    setSymbol(vsCurrency);
+    setVsCurrency();
   }, [currency]);
 
   return (

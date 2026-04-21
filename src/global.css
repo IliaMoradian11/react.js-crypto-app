@@ -23,10 +23,6 @@ a {
 }
 
 ::-webkit-scrollbar {
-  width: 5px;
-}
-
-::-webkit-scrollbar-thumb {
-  background-color: #fff;
-  border-radius: 5px;
+  width: 0;
+  background-color: transparent;
 }
