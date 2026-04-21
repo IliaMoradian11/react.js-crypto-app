@@ -3,11 +3,7 @@ import { useEffect, useState } from "react";
 import { searchCoin } from "../../services/CryptoApi";
 
 import styles from "./Search.module.css";
-import {
-  RotatingLines,
-  RotatingSquare,
-  RotatingTriangles,
-} from "react-loader-spinner";
+import { RotatingLines } from "react-loader-spinner";
 
 function Search({ currency, setCurrency }) {
   const [text, setText] = useState("");
