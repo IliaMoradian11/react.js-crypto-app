@@ -1,3 +1,6 @@
+import chartDown from "../../assets/chart-down.svg";
+import chartUp from "../../assets/chart-up.svg";
+
 import styles from "./TableRow.module.css";
 
 function TableRow({
@@ -9,11 +12,16 @@ function TableRow({
     total_volume,
   },
   symbol: vsCurrency,
+  setChart,
 }) {
+  function showHandler() {
+    setChart(true);
+  }
+
   return (
     <tr>
       <td>
-        <div className={styles.symbol}>
+        <div className={styles.symbol} onClick={showHandler}>
           <img
             src={`https://public-assets.ramzinex.com/public/currencies/logo/${symbol}.png`}
             alt=""
@@ -32,7 +40,13 @@ function TableRow({
         {priceChange}
       </td>
       <td className={styles.beforeDollar}>{total_volume.toLocaleString()}</td>
-      <td className={styles.chartStatus}>{priceChange > 0 ? "📈" : "📉"}</td>
+      <td className={styles.chartStatus}>
+        {priceChange > 0 ? (
+          <img src={chartUp} alt="chart-up" />
+        ) : (
+          <img src={chartDown} alt="chart-down" />
+        )}
+      </td>
     </tr>
   );
 }

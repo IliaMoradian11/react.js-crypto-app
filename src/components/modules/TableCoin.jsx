@@ -4,7 +4,7 @@ import TableRow from "./TableRow";
 
 import styles from "./TableCoin.module.css";
 
-function TableCoin({ isLoading, coins, symbol, chart, setChart }) {
+function TableCoin({ isLoading, coins, symbol, setChart }) {
   return (
     <>
       <div className={styles.container}>
@@ -30,7 +30,12 @@ function TableCoin({ isLoading, coins, symbol, chart, setChart }) {
             </thead>
             <tbody>
               {coins.map((coin) => (
-                <TableRow key={coin.id} coin={coin} symbol={symbol} />
+                <TableRow
+                  key={coin.id}
+                  coin={coin}
+                  symbol={symbol}
+                  setChart={setChart}
+                />
               ))}
             </tbody>
           </table>

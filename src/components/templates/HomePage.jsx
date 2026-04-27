@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import Search from "../modules/Search";
 import TableCoin from "../modules/TableCoin";
 import Pagination from "../modules/Pagination";
+import Chart from "../modules/Chart";
 
 import { getCoinsList } from "../../services/CryptoApi";
 
@@ -52,11 +53,11 @@ function HomePage() {
       <TableCoin
         isLoading={isLoading}
         coins={coins}
-        chart={chart}
         setChart={setChart}
         symbol={symbol}
       />
       <Pagination page={page} setPage={setPage} />
+      {!!chart && <Chart chart={chart} setChart={setChart} />}
     </>
   );
 }

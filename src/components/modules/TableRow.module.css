@@ -28,5 +28,8 @@
   margin-left: 5px;
 }
 .chartStatus {
-  font-size: 3rem;
+  text-align: center;
+}
+.chartStatus img {
+  width: 125px;
 }
