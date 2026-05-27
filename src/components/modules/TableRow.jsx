@@ -5,6 +5,8 @@ import styles from "./TableRow.module.css";
 
 function TableRow({
   coin: {
+    id,
+    image,
     symbol,
     name,
     current_price: price,
@@ -15,17 +17,14 @@ function TableRow({
   setChart,
 }) {
   function showHandler() {
-    setChart(true);
+    setChart({ id, image, name });
   }
 
   return (
     <tr>
       <td>
         <div className={styles.symbol} onClick={showHandler}>
-          <img
-            src={`https://public-assets.ramzinex.com/public/currencies/logo/${symbol}.png`}
-            alt=""
-          />
+          <img src={image} alt={name} />
           <span>{symbol.toUpperCase()}</span>
         </div>
       </td>
@@ -35,7 +34,7 @@ function TableRow({
         {price.toLocaleString()}
       </td>
       <td
-        className={`${priceChange > 0 ? styles.success : styles.error} ${styles.afterPercent}`}
+        className={`${priceChange >= 0 ? styles.success : styles.error} ${styles.afterPercent}`}
       >
         {priceChange}
       </td>

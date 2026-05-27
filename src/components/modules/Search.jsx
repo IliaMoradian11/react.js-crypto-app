@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
 
+import { RotatingLines } from "react-loader-spinner";
 import { searchCoin } from "../../services/CryptoApi";
 
 import styles from "./Search.module.css";
-import { RotatingLines } from "react-loader-spinner";
 
 function Search({ currency, setCurrency }) {
   const [text, setText] = useState("");
@@ -23,8 +23,11 @@ function Search({ currency, setCurrency }) {
       setShow(true);
       setIsLoading(true);
       try {
-        const res = await searchCoin(text, { signal: controller.signal });
-        setCoins(res);
+        const res = await fetch(searchCoin(text), {
+          signal: controller.signal,
+        });
+        const json = await res.json();
+        setCoins(json.coins);
         setIsLoading(false);
       } catch (error) {
         if (error.name !== "AbortError") alert(error.message);
@@ -58,10 +61,7 @@ function Search({ currency, setCurrency }) {
             <div>
               {coins.map((coin) => (
                 <div key={coin.id}>
-                  <img
-                    src={`https://public-assets.ramzinex.com/public/currencies/logo/${coin.symbol}.png`}
-                    alt={coin.id}
-                  />
+                  <img src={coin.thumb} alt={coin.id} />
                   <p>{coin.name}</p>
                 </div>
               ))}

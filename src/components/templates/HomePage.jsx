@@ -11,14 +11,25 @@ function HomePage() {
   const [chart, setChart] = useState(null);
   const [coins, setCoins] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
-  const [symbol, setSymbol] = useState("$");
   const [currency, setCurrency] = useState("usd");
   const [page, setPage] = useState(1);
+  let symbol;
+  switch (currency) {
+    case "usd":
+      symbol = "$";
+      break;
+    case "eur":
+      symbol = "€";
+      break;
+    case "jpy":
+      symbol = "¥";
+      break;
+  }
 
   useEffect(() => {
     async function fetchDatas() {
       try {
-        const res = await fetch(getCoinsList());
+        const res = await fetch(getCoinsList(page, currency));
         const json = await res.json();
         setCoins(json);
         setIsLoading(false);
@@ -27,25 +38,7 @@ function HomePage() {
       }
     }
     fetchDatas();
-  }, []);
-  useEffect(() => {
-    function setVsCurrency() {
-      let vsCurrency;
-      switch (currency) {
-        case "usd":
-          vsCurrency = "$";
-          break;
-        case "eur":
-          vsCurrency = "€";
-          break;
-        case "jpy":
-          vsCurrency = "¥";
-          break;
-      }
-      setSymbol(vsCurrency);
-    }
-    setVsCurrency();
-  }, [currency]);
+  }, [page, currency]);
 
   return (
     <>
@@ -57,7 +50,9 @@ function HomePage() {
         symbol={symbol}
       />
       <Pagination page={page} setPage={setPage} />
-      {!!chart && <Chart chart={chart} setChart={setChart} />}
+      {!!chart && (
+        <Chart chart={chart} setChart={setChart} vsCurrency={currency} />
+      )}
     </>
   );
 }

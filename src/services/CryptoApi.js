@@ -1,20 +1,16 @@
-function getCoinsList() {
-  return "/constants/CoinsList.json";
+const BASE_URL = import.meta.env.VITE_BASE_URL;
+const API_KEY = import.meta.env.VITE_API_KEY;
+
+function getCoinsList(page, vs_currency) {
+  return `${BASE_URL}/coins/markets?vs_currency=${vs_currency}&order=market_cap_desc&per_page=20&page=${page}&x_cg_demo_api_key=${API_KEY}`;
 }
 
-async function searchCoin(name) {
-  const res = search(name);
-  return res;
+function searchCoin(name) {
+  return `${BASE_URL}/search?query=${name}&x_cg_demo_api_key=${API_KEY}`;
 }
 
-async function search(name) {
-  const res = await fetch("/constants/CoinsList.json");
-  const json = await res.json();
-  return json.filter(
-    (coin) =>
-      coin.name.toLowerCase().includes(name.toLowerCase()) ||
-      coin.symbol.toLowerCase().includes(name.toLowerCase()),
-  );
+function getChart(id, vs_currency) {
+  return `${BASE_URL}/coins/${id}/market_chart?vs_currency=${vs_currency}&days=7&x_cg_demo_api_key=${API_KEY}`;
 }
 
-export { getCoinsList, searchCoin };
+export { getCoinsList, searchCoin, getChart };

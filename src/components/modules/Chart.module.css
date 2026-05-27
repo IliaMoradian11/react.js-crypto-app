@@ -35,3 +35,44 @@
   border: 2px solid #404042;
   border-radius: 20px;
 }
+.graph {
+  width: 760px;
+  height: 300px;
+  margin: 40px 0;
+}
+.coinDetails {
+  display: flex;
+  align-items: center;
+  margin-left: 20px;
+}
+.coinDetails img {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  margin-right: 20px;
+}
+.coinDetails h3 {
+  font-size: 1.5rem;
+}
+.buttons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.buttons button {
+  margin: 0 10px;
+  background: none;
+  border: 1px solid #3874ff;
+  padding: 8px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: all 0.3s;
+  color: #fff;
+}
+.active {
+  background-color: #3874ff !important;
+}
+.buttons button:hover {
+  opacity: 0.7;
+}
